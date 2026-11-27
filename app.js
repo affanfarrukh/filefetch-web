@@ -223,8 +223,48 @@
     });
   }
 
+  function setupDocsToc() {
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".docs-toc-link[href^='#']"));
+    if (!tocLinks.length || typeof IntersectionObserver === "undefined") return;
+
+    var linkById = {};
+    var sections = [];
+    tocLinks.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      var sec = document.getElementById(id);
+      if (sec) {
+        linkById[id] = link;
+        sections.push(sec);
+      }
+    });
+
+    function setActive(id) {
+      tocLinks.forEach(function (l) {
+        l.classList.toggle("is-active", l === linkById[id]);
+      });
+    }
+
+    if (sections.length) setActive(sections[0].id);
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-90px 0px -65% 0px", threshold: 0.01 }
+    );
+
+    sections.forEach(function (sec) {
+      observer.observe(sec);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyReleaseConfig();
     setupLightbox();
+    setupDocsToc();
   });
 })();

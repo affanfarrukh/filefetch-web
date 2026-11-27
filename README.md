@@ -6,7 +6,8 @@ Built with plain HTML, CSS, and minimal vanilla JavaScript — zero build step a
 
 ## Project Structure
 
-- `index.html` — Main landing page (header, hero + product screenshot, how it works + static illustrative example, setup & FAQ, final download section, footer, and full-size screenshot lightbox)
+- `index.html` — Main landing page (header, hero + product screenshot, how it works + static illustrative example, setup & FAQ, hardware requirements, final download section, footer, and full-size screenshot lightbox)
+- `docs.html` — Complete user guide covering installation, workspaces, file formats & statuses, offline Search, Ask mode & citations, Ollama model setup, privacy, and troubleshooting
 - `styles.css` — Responsive styles aligned with the FileFetch desktop visual identity (deep navy, restrained teal accent, cool gray backgrounds, white surfaces)
 - `release-config.js` — **Single source of truth** for all download buttons, release metadata, checksums, and optional links
 - `app.js` — Applies `release-config.js` to the page and handles the keyboard-accessible screenshot preview and checksum copy button
