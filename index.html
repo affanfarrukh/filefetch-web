@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileFetch — Find answers in your files (Windows Desktop App)</title>
+  <meta
+    name="description"
+    content="Choose a folder on your Windows PC, search its documents offline, or ask questions with local AI via Ollama. FileFetch shows the source passage behind every answer and keeps your files local and read-only."
+  />
+  <meta property="og:title" content="FileFetch — Find answers in your files" />
+  <meta
+    property="og:description"
+    content="Local Windows desktop app for searching folders and asking questions with source-verified excerpts. Read-only on your files, offline-capable, for personal use."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/filefetch-screenshot.png" />
+  <meta name="theme-color" content="#0f2440" />
+  <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./release-config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="FileFetch home">
+        <img
+          src="./assets/app-icon.png"
+          alt=""
+          class="brand-icon"
+          width="32"
+          height="32"
+        />
+        <span class="brand-name">FileFetch</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#setup-faq">Setup &amp; FAQ</a>
+        <a class="nav-link" href="#hardware-requirements">Hardware requirements</a>
+      </nav>
+
+      <a
+        class="btn btn-primary btn-sm header-download-btn"
+        data-download-btn
+        data-download-label="Download"
+      >
+        <span data-download-label-text>Download</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-top">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Windows desktop app · For personal use</span>
+          </div>
+
+          <h1>Find answers in your files.</h1>
+
+          <p class="hero-lead">
+            Choose a folder, ask a question, and see the document passage behind the answer.
+            FileFetch runs on your Windows PC and keeps your files local.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary btn-lg"
+              data-download-btn
+              data-download-label="Download for Windows"
+            >
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 3v9.5m0 0l-3.5-3.5M10 12.5l3.5-3.5M4 15.5h12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span data-download-label-text>Download for Windows</span>
+            </a>
+
+            <a class="secondary-link" href="#how-it-works">
+              See how it works
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <div class="release-meta" data-release-meta aria-label="Current release details"></div>
+
+          <p class="release-status-note" data-coming-soon-note hidden>
+            The Windows download package is not linked yet. Check back soon or review the setup details below.
+          </p>
+
+          <ul class="hero-facts" aria-label="Key product facts">
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.5l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Read-only on your folders</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.5l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Search works without Ollama</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.5l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Ask mode uses local Ollama</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Product Screenshot Showcase -->
+        <div class="showcase">
+          <div class="window-frame">
+            <div class="window-chrome">
+              <div class="window-title">
+                <img src="./assets/app-icon.png" alt="" width="18" height="18" />
+                <span>FileFetch — Windows Desktop Interface</span>
+              </div>
+              <div class="window-chrome-actions">
+                <span class="mask-note">Local user path masked</span>
+                <button
+                  type="button"
+                  class="zoom-trigger-btn"
+                  data-open-lightbox
+                  aria-label="Open full-size FileFetch screenshot"
+                >
+                  View full size
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="screenshot-button"
+              data-open-lightbox
+              aria-label="Enlarge FileFetch desktop screenshot"
+            >
+              <img
+                src="./assets/filefetch-screenshot.png"
+                alt="FileFetch Windows desktop app showing the left workspace sidebar with indexed file counts, a masked local folder path, and local Ollama status alongside the main Ask and Search query bar, a citation-checked answer, and source passage cards with Open original buttons."
+                width="2560"
+                height="1680"
+                fetchpriority="high"
+              />
+            </button>
+
+            <div class="mobile-fullsize-bar">
+              <button
+                type="button"
+                class="btn btn-sm"
+                data-open-lightbox
+              >
+                View full-size screenshot
+              </button>
+            </div>
+          </div>
+
+          <div class="screenshot-callouts" aria-label="Interface overview">
+            <div class="callout-card">
+              <h2 class="callout-title">
+                <span class="callout-dot" aria-hidden="true"></span>
+                Workspace sidebar
+              </h2>
+              <p>Select a folder, refresh when files change, and see counts for indexed files or PDFs flagged as needing OCR.</p>
+            </div>
+            <div class="callout-card">
+              <h2 class="callout-title">
+                <span class="callout-dot" aria-hidden="true"></span>
+                Ask &amp; Search controls
+              </h2>
+              <p>Switch between local AI answers in Ask mode and instant offline keyword, phrase, or filename Search.</p>
+            </div>
+            <div class="callout-card">
+              <h2 class="callout-title">
+                <span class="callout-dot" aria-hidden="true"></span>
+                Source passages
+              </h2>
+              <p>Every result shows the matching text alongside its filename, page, heading, or spreadsheet row range.</p>
+            </div>
+            <div class="callout-card">
+              <h2 class="callout-title">
+                <span class="callout-dot" aria-hidden="true"></span>
+                Open original
+              </h2>
+              <p>Open the exact source document in its default Windows application to verify the detail firsthand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">How it works</p>
+          <h2>From a local folder to a verifiable answer</h2>
+          <p>
+            FileFetch indexes supported documents inside the folder you choose and keeps every
+            result tied directly to its original passage.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Choose a folder.</h3>
+            <p>Add the folder as a workspace and let FileFetch index its supported documents.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Ask or search.</h3>
+            <p>Ask a question with local AI, or use Search for a phrase, filename, or reference ID.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Check the source.</h3>
+            <p>Read the supporting excerpt and open the original document to verify the detail.</p>
+          </li>
+        </ol>
+
+        <!-- Static Illustrative Example -->
+        <div class="example-card" aria-labelledby="example-heading">
+          <div class="example-banner">
+            <span class="example-badge" id="example-heading">Illustrative example</span>
+            <span class="example-disclaimer">
+              Static sample only — this website does not upload, scan, or query your files.
+            </span>
+          </div>
+
+          <div class="example-body">
+            <div class="example-question-box">
+              <div>
+                <span class="example-q-label">Sample question</span>
+                <span class="example-q-text">When is the handover?</span>
+              </div>
+              <span class="example-mode-pill">Ask mode · Local AI</span>
+            </div>
+
+            <div class="example-answer">
+              <div class="example-answer-head">
+                <span class="example-answer-label">Sample Answer</span>
+                <span class="example-answer-meta">Cited: [S1], [S2]</span>
+              </div>
+              <p>
+                The scheduled client handover is on <strong>15 June</strong>
+                <span class="cite-chip-static" aria-label="Source 1">S1</span>.
+                A later steering committee note proposed moving it to <strong>22 June</strong>,
+                with formal sign-off still pending
+                <span class="cite-chip-static" aria-label="Source 2">S2</span>.
+              </p>
+            </div>
+
+            <p class="example-sources-label">Supporting sources shown below the answer</p>
+
+            <div class="example-source-row">
+              <div class="example-source-top">
+                <div>
+                  <div class="example-source-file">
+                    <span class="cite-chip-static">S1</span>
+                    <span class="source-filename-text">project_brief.docx</span>
+                  </div>
+                  <div class="source-section-text">
+                    Heading &ldquo;Timeline and Handover&rdquo; &mdash; Paragraph 3
+                  </div>
+                </div>
+                <span class="static-open-cue" aria-hidden="true">Open original &nearr;</span>
+              </div>
+              <p class="example-excerpt">
+                The scheduled client <mark>handover</mark> is on <mark>15 June</mark>. Final user
+                acceptance sign-off must be completed two business days prior to <mark>handover</mark>.
+              </p>
+            </div>
+
+            <div class="example-source-row">
+              <div class="example-source-top">
+                <div>
+                  <div class="example-source-file">
+                    <span class="cite-chip-static">S2</span>
+                    <span class="source-filename-text">notes/meeting_notes.md</span>
+                  </div>
+                  <div class="source-section-text">
+                    Section &ldquo;Schedule Update&rdquo; &middot; Lines 8&ndash;10
+                  </div>
+                </div>
+                <span class="static-open-cue" aria-hidden="true">Open original &nearr;</span>
+              </div>
+              <p class="example-excerpt">
+                During the steering committee call, the client sponsor proposed moving the
+                <mark>handover</mark> to <mark>22 June</mark> to accommodate the warehouse inventory
+                audit. Formal contract sign-off on the revised date is still pending legal confirmation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup & FAQ -->
+    <section class="section" id="setup-faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Setup &amp; FAQ</p>
+          <h2>Installing, supported files, and local AI</h2>
+          <p>
+            Everything you need to install FileFetch on Windows, use offline Search right away,
+            and optionally connect local Ollama for Ask mode.
+          </p>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Install & Launch Card -->
+          <div class="info-card info-card-full">
+            <div class="info-card-header">
+              <h3>1. Download and launch FileFetch</h3>
+              <span class="pill pill-navy" data-package-format-badge>Windows Installer (.exe)</span>
+            </div>
+
+            <ol class="clean-list" data-install-guide="installer">
+              <li>
+                Download and run <code data-release-filename>FileFetch-Setup-1.0.0.exe</code>.
+                This is a standard Windows installer that installs per-user under
+                <code>%LOCALAPPDATA%\Programs\FileFetch</code> &mdash; no administrator privileges required.
+              </li>
+              <li>
+                During the setup wizard, choose whether to install <strong>Ollama</strong> and
+                recommended local models now, or uncheck them to skip AI downloads and start with
+                offline <strong>Search</strong> mode immediately.
+              </li>
+              <li>
+                Launch <strong>FileFetch</strong> from the Start menu or optional desktop shortcut,
+                click <strong>Browse folder&hellip;</strong> to add a workspace, and wait a moment
+                while your supported documents are indexed locally.
+              </li>
+            </ol>
+
+            <ol class="clean-list" data-install-guide="zip" hidden>
+              <li>
+                Download <code data-release-filename>the portable ZIP archive</code> and extract
+                it to a folder on your Windows PC.
+              </li>
+              <li>
+                Open the extracted folder and launch the FileFetch executable to start the desktop
+                app locally.
+              </li>
+              <li>
+                Click <strong>Browse folder&hellip;</strong> to add a workspace and begin searching
+                your supported documents.
+              </li>
+            </ol>
+
+            <p data-install-guide="unconfigured" hidden>
+              Once the Windows release package is linked in <code>release-config.js</code>,
+              download and launch it on Windows 10 or Windows 11 (64-bit) to select a folder and
+              index your documents locally.
+            </p>
+
+            <div class="checksum-box" data-checksum-container hidden>
+              <div>
+                <span class="checksum-label">SHA-256 checksum</span>
+                <span class="checksum-value" data-checksum-value></span>
+              </div>
+              <button type="button" class="btn copy-btn" data-copy-checksum>Copy SHA-256</button>
+            </div>
+          </div>
+
+          <!-- Search Without Ollama -->
+          <div class="info-card">
+            <div class="info-card-header">
+              <h3>Search mode (no Ollama needed)</h3>
+              <span class="pill pill-ok">Works offline immediately</span>
+            </div>
+            <p>
+              <strong>Search</strong> mode works out of the box without installing Ollama or
+              downloading any AI models.
+            </p>
+            <ul class="clean-list">
+              <li>Powered by a local SQLite FTS5 index stored on your PC.</li>
+              <li>Find exact quoted phrases (like <code>"15 June"</code>), keywords, filenames, and reference IDs (like <code>DOC-104</code>).</li>
+              <li>View highlighted matching passages and click <strong>Open original</strong> to open the file in Windows.</li>
+            </ul>
+          </div>
+
+          <!-- Ask Mode & Ollama Setup -->
+          <div class="info-card">
+            <div class="info-card-header">
+              <h3>Ask mode (local AI via Ollama)</h3>
+              <span class="pill pill-teal">Optional local setup</span>
+            </div>
+            <p>
+              <strong>Ask</strong> mode drafts short answers grounded in your retrieved passages and
+              verifies every <code>[S#]</code> citation. It requires
+              <a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Ollama for Windows</a>
+              and a locally installed model.
+            </p>
+            <ul class="clean-list">
+              <li>
+                <strong>In-app setup:</strong> Select Ollama during the FileFetch installer, or open
+                <strong>Setup &amp; Models</strong> in the sidebar anytime to install/start Ollama
+                and download models with a progress bar.
+              </li>
+              <li>
+                <strong>Recommended models:</strong> <code>phi3:mini</code> (~2.2 GB, 8 GB+ RAM),
+                <code>nomic-embed-text</code> (~274 MB, adds semantic hybrid search), or
+                <code>gemma4:e2b</code> (~7.2 GB, 16 GB+ RAM).
+              </li>
+              <li>
+                Already have Ollama installed? FileFetch detects existing local models at
+                <code>http://127.0.0.1:11434</code> and skips re-downloading them.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Supported Formats -->
+          <div class="info-card info-card-full">
+            <div class="info-card-header">
+              <h3>Supported file formats</h3>
+              <span class="pill pill-navy">Verified in v1.0.0 build</span>
+            </div>
+            <p>
+              FileFetch indexes the following document formats and preserves exact source locations
+              for verification:
+            </p>
+
+            <div class="formats-grid">
+              <div class="format-item">
+                <div class="format-ext">.pdf</div>
+                <div class="format-name">Text-based PDF</div>
+                <div class="format-detail">Preserves page numbers (<code>Page 1</code>, etc.).</div>
+              </div>
+              <div class="format-item">
+                <div class="format-ext">.docx</div>
+                <div class="format-name">Microsoft Word</div>
+                <div class="format-detail">Preserves headings, paragraph positions, and Word tables.</div>
+              </div>
+              <div class="format-item">
+                <div class="format-ext">.xlsx</div>
+                <div class="format-name">Microsoft Excel</div>
+                <div class="format-detail">Preserves sheet names, row ranges, and column headers.</div>
+              </div>
+              <div class="format-item">
+                <div class="format-ext">.csv</div>
+                <div class="format-name">CSV Spreadsheets</div>
+                <div class="format-detail">Preserves line ranges and column headers.</div>
+              </div>
+              <div class="format-item">
+                <div class="format-ext">.txt</div>
+                <div class="format-name">Plain Text</div>
+                <div class="format-detail">Preserves line ranges across standard encodings.</div>
+              </div>
+              <div class="format-item">
+                <div class="format-ext">.md &middot; .markdown</div>
+                <div class="format-name">Markdown</div>
+                <div class="format-detail">Preserves section headings and line ranges.</div>
+              </div>
+            </div>
+
+            <div class="ocr-notice" role="note">
+              <strong>Image-only PDFs (Needs OCR):</strong> If a PDF contains scanned images with no
+              selectable text layer, FileFetch flags it as <strong>Needs OCR</strong> in the
+              workspace file status list without blocking the rest of your folder. Built-in OCR is
+              not included in this release; to search a scanned PDF, run OCR on it with a PDF tool
+              first and click <strong>Refresh</strong> in FileFetch.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-wrap">
+          <h3 class="faq-heading">Frequently asked questions</h3>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span>Does FileFetch work offline?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Yes. <strong>Search</strong> mode works completely offline right after installation
+                  with no internet connection required. <strong>Ask</strong> mode also works
+                  completely offline once Ollama and at least one local model have been downloaded to
+                  your computer.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Where are my files processed and stored?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  All document extraction, indexing, search, and local AI answering happen strictly
+                  on your Windows PC. FileFetch&rsquo;s local server binds only to
+                  <code>127.0.0.1</code> and connects only to local Ollama at
+                  <code>http://127.0.0.1:11434</code>.
+                </p>
+                <p>
+                  The search index is saved outside your document folders at
+                  <code>%LOCALAPPDATA%\FileFetch\index.db</code>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Does FileFetch modify, rename, or move my original files?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  No. Your source folders are accessed read-only. FileFetch never writes index files
+                  into your document folders, and removing a workspace only clears its entries from
+                  FileFetch&rsquo;s local database without touching your original documents.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>What if a file cannot be read or is an unsupported format?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  FileFetch continues indexing the rest of your folder and records clear per-file
+                  statuses (<strong>Indexed</strong>, <strong>Needs OCR</strong>,
+                  <strong>Skipped</strong>, or <strong>Failed</strong>). You can inspect every
+                  file&rsquo;s status anytime via <strong>View file statuses</strong> in the sidebar.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>What are the Windows requirements and license terms?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  FileFetch is built for personal use on <strong>Windows 10 and Windows 11
+                  (64-bit)</strong> using the built-in Microsoft Edge WebView2 Runtime (pre-installed
+                  on Windows 11 and modern Windows 10). For local Ask mode, 8 GB+ RAM is recommended
+                  for <code>phi3:mini</code> and 16 GB+ RAM for <code>gemma4:e2b</code>.
+                </p>
+                <p>
+                  FileFetch is provided free of charge under the
+                  <a href="./LICENSE.txt" data-license-link>MIT License</a>. Optional third-party
+                  local AI models downloaded through Ollama are governed by their respective terms.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Requirements -->
+    <section class="section section-alt" id="hardware-requirements">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Hardware requirements</p>
+          <h2>What your Windows PC needs</h2>
+          <p>
+            Offline Search runs on almost any 64-bit Windows 10 or 11 machine. If you enable
+            local AI in Ask mode, memory and disk needs depend on the Ollama model you choose.
+          </p>
+        </div>
+
+        <div class="hw-baseline-grid" aria-label="Baseline Windows requirements">
+          <div class="hw-stat-card">
+            <span class="hw-stat-label">Operating system</span>
+            <strong class="hw-stat-value">Windows 10 / 11 (64-bit)</strong>
+            <p>x64 architecture with Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10).</p>
+          </div>
+          <div class="hw-stat-card">
+            <span class="hw-stat-label">App footprint</span>
+            <strong class="hw-stat-value">~17 MB installer</strong>
+            <p>Installs per-user without admin rights. Search index stays local in <code>%LOCALAPPDATA%\FileFetch</code>.</p>
+          </div>
+          <div class="hw-stat-card">
+            <span class="hw-stat-label">Processor &amp; GPU</span>
+            <strong class="hw-stat-value">CPU-ready (GPU optional)</strong>
+            <p>No dedicated graphics card required. Local Ollama models run on CPU and use a supported GPU if present.</p>
+          </div>
+        </div>
+
+        <div class="hw-table-card">
+          <div class="hw-table-header">
+            <h3>Memory &amp; storage by mode</h3>
+            <span class="pill pill-teal">Verified against FileFetch v1.0.0 models</span>
+          </div>
+
+          <div class="hw-table-wrap">
+            <table class="hw-table">
+              <thead>
+                <tr>
+                  <th scope="col">Mode / Local model</th>
+                  <th scope="col">Total RAM</th>
+                  <th scope="col">Free RAM</th>
+                  <th scope="col">Model disk size</th>
+                  <th scope="col">Best for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Search only</strong>
+                    <div class="hw-subtext">SQLite FTS5 &middot; No Ollama</div>
+                  </td>
+                  <td>4 GB+</td>
+                  <td>Minimal</td>
+                  <td>None</td>
+                  <td>Instant offline keyword, exact phrase, filename, and reference ID lookup.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Hybrid Search</strong>
+                    <div class="hw-subtext"><code>nomic-embed-text</code></div>
+                  </td>
+                  <td>4 GB+</td>
+                  <td>~0.5 GB</td>
+                  <td>~274 MB</td>
+                  <td>Upgrading Search to match meaning even when wording differs from the file.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Ask mode &mdash; Fast</strong>
+                    <div class="hw-subtext"><code>phi3:mini</code> (3.8B)</div>
+                  </td>
+                  <td>8 GB+</td>
+                  <td>~3.0 GB</td>
+                  <td>~2.2 GB</td>
+                  <td>Recommended default for local AI answers on everyday 8 GB+ Windows laptops.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Ask mode &mdash; Larger</strong>
+                    <div class="hw-subtext"><code>gemma4:e2b</code> (5.1B)</div>
+                  </td>
+                  <td>16 GB+</td>
+                  <td>~6.5 GB</td>
+                  <td>~7.2 GB</td>
+                  <td>Higher-capacity local answers on PCs with 16 GB+ RAM.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Download Section -->
+    <section class="final-cta-section" id="download">
+      <div class="container">
+        <div class="final-cta-card">
+          <h2>Get FileFetch for Windows</h2>
+          <p>
+            Search your local documents offline right away, or pair with Ollama for local AI
+            answers backed by verifiable source passages.
+          </p>
+
+          <div class="final-cta-actions">
+            <a
+              class="btn btn-on-dark btn-lg"
+              data-download-btn
+              data-download-label="Download for Windows"
+            >
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 3v9.5m0 0l-3.5-3.5M10 12.5l3.5-3.5M4 15.5h12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span data-download-label-text>Download for Windows</span>
+            </a>
+
+            <a class="secondary-link secondary-link-on-dark" href="#setup-faq">
+              Setup instructions &amp; FAQ
+            </a>
+          </div>
+
+          <div class="release-meta" data-release-meta></div>
+
+          <p class="release-status-note" data-coming-soon-note hidden>
+            Windows download coming soon.
+          </p>
+
+          <div class="personal-use-tag">For personal use &middot; Runs locally on your Windows PC</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.png" alt="" width="22" height="22" />
+        <span><strong>FileFetch</strong> &middot; Windows desktop app for personal use</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#how-it-works">How it works</a>
+        <a href="#setup-faq">Setup &amp; FAQ</a>
+        <a href="#hardware-requirements">Hardware requirements</a>
+        <a href="./LICENSE.txt" data-license-link>MIT License</a>
+        <a data-release-notes-link target="_blank" rel="noopener noreferrer" hidden>Release notes</a>
+        <a data-support-link target="_blank" rel="noopener noreferrer" hidden>Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Full-size Screenshot Lightbox -->
+  <div
+    class="lightbox"
+    id="screenshot-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h2 class="lightbox-title" id="lightbox-title">FileFetch Desktop Interface (Full Size)</h2>
+        <div class="lightbox-actions">
+          <a
+            class="btn btn-sm"
+            href="./assets/filefetch-screenshot.png"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open raw image
+          </a>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-close-lightbox
+            aria-label="Close full-size preview"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img
+          src="./assets/filefetch-screenshot.png"
+          alt="Full-size FileFetch Windows desktop app screenshot showing workspace sidebar, Ask and Search mode controls, citation-verified answer, and source passage cards."
+          width="2560"
+          height="1680"
+        />
+      </div>
+    </div>
+  </div>
+</body>
+</html>
