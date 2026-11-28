@@ -34,16 +34,16 @@ Edit **`release-config.js`** (`window.FILEFETCH_RELEASE`). Every download button
 
 ```js
 window.FILEFETCH_RELEASE = {
-  artifactUrl: "./releases/FileFetch-Setup-1.0.0.exe", // or a GitHub Releases URL
-  fileName: "FileFetch-Setup-1.0.0.exe",
-  version: "1.0.0",
-  fileSize: "16.9 MB",
+  artifactUrl: "https://github.com/affanfarrukh/filefetch/releases/download/v1.3.0/FileFetch-Setup-1.3.0.exe",
+  fileName: "FileFetch-Setup-1.3.0.exe",
+  version: "1.3.0",
+  fileSize: "24.0 MB",
   fileType: "Windows Installer (.exe)", // or "Portable ZIP (.zip)"
   packageKind: "installer",             // "installer" | "zip" | ""
   supportedWindows: "Windows 10 & 11 (64-bit)",
-  checksumSha256: "DB060D85666547C66B9BC364277F856B8D004C25C2B98D451F0B39B7CBA4541F",
-  releaseNotesUrl: "", // optional real URL (omitted when blank)
-  supportUrl: "",      // optional real URL (omitted when blank)
+  checksumSha256: "C7B6D6579A29A836C75B21E877EA2A2BF4BEA0334AF42723DA2197EC5A55DC93",
+  releaseNotesUrl: "https://github.com/affanfarrukh/filefetch/releases/tag/v1.3.0",
+  supportUrl: "", // optional real URL (omitted when blank)
   licenseUrl: "./LICENSE.txt",
   licenseLabel: "MIT License",
 };

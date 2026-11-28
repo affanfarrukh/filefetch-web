@@ -335,7 +335,7 @@
 
             <ol class="clean-list" data-install-guide="installer">
               <li>
-                Download and run <code data-release-filename>FileFetch-Setup-1.0.0.exe</code>.
+                Download and run <code data-release-filename>FileFetch-Setup-1.3.0.exe</code>.
                 This is a standard Windows installer that installs per-user under
                 <code>%LOCALAPPDATA%\Programs\FileFetch</code> &mdash; no administrator privileges required.
               </li>
@@ -432,7 +432,7 @@
           <div class="info-card info-card-full">
             <div class="info-card-header">
               <h3>Supported file formats</h3>
-              <span class="pill pill-navy">Verified in v1.0.0 build</span>
+              <span class="pill pill-navy">Verified in v1.3.0 build</span>
             </div>
             <p>
               FileFetch indexes the following document formats and preserves exact source locations
@@ -446,29 +446,29 @@
                 <div class="format-detail">Preserves page numbers (<code>Page 1</code>, etc.).</div>
               </div>
               <div class="format-item">
-                <div class="format-ext">.docx</div>
-                <div class="format-name">Microsoft Word</div>
-                <div class="format-detail">Preserves headings, paragraph positions, and Word tables.</div>
+                <div class="format-ext">.docx &middot; .doc &middot; .odt &middot; .rtf</div>
+                <div class="format-name">Word &amp; Documents</div>
+                <div class="format-detail">Preserves headings, paragraph positions, and document tables.</div>
               </div>
               <div class="format-item">
-                <div class="format-ext">.xlsx</div>
-                <div class="format-name">Microsoft Excel</div>
-                <div class="format-detail">Preserves sheet names, row ranges, and column headers.</div>
+                <div class="format-ext">.xlsx &middot; .xls &middot; .ods &middot; .csv &middot; .tsv</div>
+                <div class="format-name">Spreadsheets &amp; Data</div>
+                <div class="format-detail">Preserves sheet names, row/line ranges, and column headers.</div>
               </div>
               <div class="format-item">
-                <div class="format-ext">.csv</div>
-                <div class="format-name">CSV Spreadsheets</div>
-                <div class="format-detail">Preserves line ranges and column headers.</div>
+                <div class="format-ext">.pptx &middot; .ppt &middot; .odp</div>
+                <div class="format-name">Presentations</div>
+                <div class="format-detail">Extracts slide text and speaker notes with slide references.</div>
               </div>
               <div class="format-item">
-                <div class="format-ext">.txt</div>
-                <div class="format-name">Plain Text</div>
-                <div class="format-detail">Preserves line ranges across standard encodings.</div>
+                <div class="format-ext">.html &middot; .htm &middot; .xml &middot; .eml</div>
+                <div class="format-name">Web, Markup &amp; Email</div>
+                <div class="format-detail">Indexes saved web pages, XML files, and email messages.</div>
               </div>
               <div class="format-item">
-                <div class="format-ext">.md &middot; .markdown</div>
-                <div class="format-name">Markdown</div>
-                <div class="format-detail">Preserves section headings and line ranges.</div>
+                <div class="format-ext">.txt &middot; .md &middot; .json &middot; .yaml &middot; .log</div>
+                <div class="format-name">Text, Markdown &amp; Config</div>
+                <div class="format-detail">Also supports <code>.markdown</code>, <code>.text</code>, <code>.yml</code>, <code>.ini</code>, <code>.cfg</code>, and <code>.rst</code>.</div>
               </div>
             </div>
 
@@ -604,8 +604,8 @@
           </div>
           <div class="hw-stat-card">
             <span class="hw-stat-label">App footprint</span>
-            <strong class="hw-stat-value">~17 MB installer</strong>
-            <p>Installs per-user without admin rights. Search index stays local in <code>%LOCALAPPDATA%\FileFetch</code>.</p>
+            <strong class="hw-stat-value">~24 MB installer</strong>
+            <p>Installs per-user without admin rights. Search index stays local in <code>%LOCALAPPDATA%\FileFetch</code> (or your chosen custom path).</p>
           </div>
           <div class="hw-stat-card">
             <span class="hw-stat-label">Processor &amp; GPU</span>
@@ -617,7 +617,7 @@
         <div class="hw-table-card">
           <div class="hw-table-header">
             <h3>Memory &amp; storage by mode</h3>
-            <span class="pill pill-teal">Verified against FileFetch v1.0.0 models</span>
+            <span class="pill pill-teal">Verified against FileFetch v1.3.0 models</span>
           </div>
 
           <div class="hw-table-wrap">

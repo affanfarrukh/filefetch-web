@@ -12,17 +12,16 @@
  */
 window.FILEFETCH_RELEASE = {
   // Direct URL or relative path to the Windows installer or portable ZIP.
-  // Example hosted URL: "https://github.com/affanfarrukh/filefetch/releases/download/v1.0.0/FileFetch-Setup-1.0.0.exe"
-  artifactUrl: "./releases/FileFetch-Setup-1.0.0.exe",
+  artifactUrl: "https://github.com/affanfarrukh/filefetch/releases/download/v1.3.0/FileFetch-Setup-1.3.0.exe",
 
-  // Suggested filename for the browser download attribute (used for relative/same-origin files).
-  fileName: "FileFetch-Setup-1.0.0.exe",
+  // Suggested filename for display and local download attributes.
+  fileName: "FileFetch-Setup-1.3.0.exe",
 
-  // Verified release version (e.g., "1.0.0"). Leave "" if not yet verified.
-  version: "1.0.0",
+  // Verified release version (e.g., "1.3.0"). Leave "" if not yet verified.
+  version: "1.3.0",
 
-  // Verified file size string (e.g., "16.9 MB"). Leave "" if not yet verified.
-  fileSize: "16.9 MB",
+  // Verified file size string (e.g., "24.0 MB"). Leave "" if not yet verified.
+  fileSize: "24.0 MB",
 
   // Exact package format label shown in metadata and setup instructions:
   // e.g., "Windows Installer (.exe)" or "Portable ZIP (.zip)"
@@ -35,10 +34,10 @@ window.FILEFETCH_RELEASE = {
   supportedWindows: "Windows 10 & 11 (64-bit)",
 
   // Optional SHA-256 checksum for verification. Leave "" to omit.
-  checksumSha256: "DB060D85666547C66B9BC364277F856B8D004C25C2B98D451F0B39B7CBA4541F",
+  checksumSha256: "C7B6D6579A29A836C75B21E877EA2A2BF4BEA0334AF42723DA2197EC5A55DC93",
 
   // Optional real URLs. Leave "" to omit these links from the page and footer.
-  releaseNotesUrl: "",
+  releaseNotesUrl: "https://github.com/affanfarrukh/filefetch/releases/tag/v1.3.0",
   supportUrl: "",
   licenseUrl: "./LICENSE.txt",
   licenseLabel: "MIT License",
