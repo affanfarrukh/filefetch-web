@@ -6,12 +6,12 @@
   <title>Documentation — FileFetch User Guide (Windows Desktop App)</title>
   <meta
     name="description"
-    content="Learn how to install and use FileFetch on Windows: add folder workspaces, run offline Search, ask citation-verified questions with local Ollama, inspect file statuses, and troubleshoot common issues."
+    content="Learn how to install and use FileFetch v1.3.0 on Windows: add folder workspaces, index 10 GB+ folders, choose custom storage drives for your index and AI models, run offline Search, and ask citation-verified questions with local Ollama."
   />
   <meta property="og:title" content="FileFetch Documentation — User Guide" />
   <meta
     property="og:description"
-    content="Step-by-step guide to using FileFetch on Windows for local document search, citation-checked local AI answers, workspace indexing, and Ollama model setup."
+    content="Step-by-step guide to FileFetch v1.3.0 on Windows: supported document formats, large-folder indexing, custom drive storage, offline Search, and local AI Ask mode."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./assets/filefetch-screenshot.png" />
@@ -67,8 +67,9 @@
         </div>
         <h1>FileFetch User Guide</h1>
         <p class="docs-lead">
-          Everything you need to install FileFetch on Windows, index your local folders safely,
-          run offline keyword and hybrid search, and get citation-verified answers with local AI.
+          Everything you need to install FileFetch on Windows, index small or 10 GB+ local folders
+          safely, store your index and AI models on any drive, run offline Search, and get
+          citation-verified answers with local AI.
         </p>
         <div class="docs-hero-meta">
           <span class="pill pill-teal">Applies to FileFetch v1.3.0</span>
@@ -92,7 +93,7 @@
               <a class="docs-toc-link" href="#search-mode">4. Search mode (offline)</a>
               <a class="docs-toc-link" href="#ask-mode">5. Ask mode &amp; citations</a>
               <a class="docs-toc-link" href="#local-ai">6. Local AI &amp; models</a>
-              <a class="docs-toc-link" href="#privacy-storage">7. Privacy &amp; data storage</a>
+              <a class="docs-toc-link" href="#privacy-storage">7. Storage &amp; privacy</a>
               <a class="docs-toc-link" href="#shortcuts-troubleshooting">8. Shortcuts &amp; troubleshooting</a>
             </nav>
           </div>
@@ -119,46 +120,51 @@
                 <a href="./index.html#download">download section</a> and double-click to launch it.
               </li>
               <li>
-                <strong>Per-user installation:</strong> FileFetch installs to
+                <strong>Fast per-user install:</strong> FileFetch installs in seconds to
                 <code>%LOCALAPPDATA%\Programs\FileFetch</code> with no administrator privileges
                 required. You can optionally create a desktop shortcut during setup.
               </li>
               <li>
-                <strong>Choose optional local AI components:</strong> On the
-                <em>Select Local AI Models</em> wizard screen, choose whether to install Ollama and
-                recommended models (<code>phi3:mini</code>, <code>nomic-embed-text</code>, or
-                <code>gemma4:e2b</code>). If you already have Ollama installed, the installer
-                reuses it automatically. To use offline keyword Search only, simply uncheck the AI
-                options.
+                <strong>Choose optional local AI models:</strong> On the
+                <em>Select Local AI Models</em> wizard page, choose whether to install Ollama
+                (~1.1 GB download) and recommended models (<code>phi3:mini</code>,
+                <code>nomic-embed-text</code>, or <code>gemma4:e2b</code>). Existing Ollama
+                installations and already-downloaded models are detected and reused automatically.
+                Uncheck all AI options if you only want offline keyword Search.
               </li>
               <li>
-                <strong>First launch:</strong> If you selected models in the wizard, FileFetch opens
-                the <strong>Local AI Setup &amp; Model Manager</strong> with a live download
-                progress bar (automatically skipping any model already on your PC). You can click
-                <strong>Minimize (continue downloading &amp; use Search now)</strong> to start
-                indexing and searching while models download in the background.
+                <strong>Choose storage locations (optional):</strong> On the
+                <em>Storage Locations</em> wizard page, you can leave the defaults on <code>C:</code>
+                or pick folders on another fixed drive (such as <code>D:\FileFetchData</code>) for
+                your <strong>Search Index</strong>, <strong>Ollama runtime</strong>, and
+                <strong>Local AI models</strong> (<code>OLLAMA_MODELS</code>).
+              </li>
+              <li>
+                <strong>First launch with live progress:</strong> FileFetch opens immediately and
+                displays a live streaming progress bar for Ollama installation and any selected
+                model downloads. Click <strong>Minimize (continue downloading &amp; use Search now)</strong>
+                to start adding folders and searching while downloads finish in the background.
               </li>
             </ol>
 
             <div class="docs-callout docs-callout-teal">
-              <strong>Workflow in four steps:</strong> Add a folder as a workspace &rarr; review
-              file statuses &rarr; ask a question or run a search &rarr; check the highlighted
-              passage and click <strong>Open original</strong> to verify in Windows.
+              <strong>Workflow in four steps:</strong> Add a folder as a workspace &rarr; check
+              indexing progress and file statuses &rarr; ask a question or run a search &rarr;
+              verify the highlighted passage and click <strong>Open original</strong>.
             </div>
           </section>
 
           <!-- 2. Workspaces & Indexing -->
           <section class="docs-section" id="workspaces">
             <div class="docs-section-num">Section 2</div>
-            <h2>Workspaces &amp; indexing</h2>
+            <h2>Workspaces &amp; large-folder indexing</h2>
             <p>
               A <strong>workspace</strong> links FileFetch to one local folder on your PC (including
-              all of its subfolders). Every search or question runs strictly within the currently
-              selected workspace, so personal notes, client folders, and reference archives never
-              bleed into each other.
+              all subfolders). Every search or question is strictly scoped to the active workspace
+              so personal records, client folders, and reference archives stay separated.
             </p>
 
-            <h3>Adding your first workspace</h3>
+            <h3>Adding a workspace</h3>
             <ol class="docs-steps">
               <li>
                 In the left <strong>Workspace</strong> card, click <strong>+ Add</strong> (the form
@@ -174,34 +180,50 @@
               </li>
             </ol>
 
-            <h3>Refreshing after files change</h3>
+            <h3>Background indexing, live progress &amp; 10 GB+ folders</h3>
             <p>
-              Whenever you add, edit, rename, or delete files inside a workspace folder, click
-              <strong>Refresh</strong> in the sidebar. FileFetch performs an
-              <strong>incremental refresh</strong>:
+              FileFetch indexes large folders in the background using multi-core extraction and a
+              fast C++ PDF engine (<code>pypdfium2</code>) while keeping the app responsive:
             </p>
             <ul class="clean-list">
-              <li>Computes a SHA-256 content hash for each supported file so even quick same-timestamp edits are detected.</li>
-              <li>Skips unchanged files so repeat refreshes stay fast and never create duplicate passages.</li>
-              <li>Removes entries for deleted files and clears stale passages if a modified file becomes unreadable.</li>
-              <li>Automatically computes local vector embeddings for new or updated passages whenever an embedding model (such as <code>nomic-embed-text</code>) is active in Ollama.</li>
+              <li>
+                <strong>Live progress bar:</strong> Watch the current phase
+                (<em>Scanning folder&hellip;</em>, <em>Indexing X / Y</em>, or
+                <em>Embedding passages&hellip;</em>), completion percentage, and active filename
+                right in the sidebar.
+              </li>
+              <li>
+                <strong>Stop Indexing:</strong> Click <strong>Stop Indexing</strong> anytime to
+                cancel a long scan gracefully without corrupting your index.
+              </li>
+              <li>
+                <strong>Fast stat-first Refresh:</strong> Click <strong>Refresh</strong> after
+                adding, editing, or deleting files. FileFetch compares file size and modification
+                timestamps first (skipping unchanged files in milliseconds), removes deleted files,
+                and clears stale passages if a changed file becomes unreadable.
+              </li>
+              <li>
+                <strong>Full Re-index:</strong> Click <strong>Full Re-index</strong> in the
+                sidebar whenever you want FileFetch to re-hash and re-extract every supported file
+                in the active workspace from scratch.
+              </li>
             </ul>
 
             <h3>Automatically ignored folders &amp; lock files</h3>
             <p>
-              To keep workspaces clean and fast, FileFetch skips dot-folders (any folder starting
-              with <code>.</code> such as <code>.git</code> or <code>.venv</code>), system and
-              dependency folders (<code>node_modules</code>, <code>__pycache__</code>,
-              <code>venv</code>, <code>$recycle.bin</code>,
-              <code>system volume information</code>), and temporary Office lock files starting with
-              <code>~$</code> or <code>.~</code>.
+              FileFetch skips dot-folders (any folder starting with <code>.</code> such as
+              <code>.git</code> or <code>.venv</code>), system and dependency folders
+              (<code>node_modules</code>, <code>__pycache__</code>, <code>venv</code>,
+              <code>$recycle.bin</code>, <code>system volume information</code>), and temporary
+              Office lock files starting with <code>~$</code> or <code>.~</code>.
             </p>
 
             <h3>Removing a workspace</h3>
             <p>
-              Click <strong>Remove</strong> in the sidebar to unlink a workspace. This deletes only
-              its indexed passages from FileFetch&rsquo;s local SQLite database &mdash; your
-              original folder and files on disk are never modified or deleted.
+              Click <strong>Remove</strong> in the sidebar to open the confirmation modal and remove
+              the workspace from FileFetch&rsquo;s index. A progress bar tracks passage cleanup and
+              disk space reclamation for large workspaces. Your original folder and files on disk
+              are <strong>never</strong> modified or deleted.
             </p>
           </section>
 
@@ -210,8 +232,8 @@
             <div class="docs-section-num">Section 3</div>
             <h2>File formats &amp; file statuses</h2>
             <p>
-              FileFetch extracts text in read-only mode while preserving exact source locations so
-              you can always trace a passage back to the right page, section, or spreadsheet row.
+              FileFetch v1.3.0 supports 25+ document, spreadsheet, presentation, web, email, and
+              plain-text extensions in read-only mode while preserving exact source locations:
             </p>
 
             <div class="hw-table-card docs-table-card">
@@ -228,32 +250,52 @@
                     <tr>
                       <td><strong>Text-based PDF</strong></td>
                       <td><code>.pdf</code></td>
-                      <td>Page number (e.g., <code>Page 1</code>, <code>Page 2 (Part 1)</code>).</td>
+                      <td>Page number (e.g., <code>Page 1</code>, <code>Page 2 (Part 1)</code>). Uses fast <code>pypdfium2</code> with <code>pypdf</code> fallback.</td>
                     </tr>
                     <tr>
                       <td><strong>Microsoft Word</strong></td>
-                      <td><code>.docx</code></td>
-                      <td>Heading + paragraph or table position (e.g., <code>Heading "Timeline" — Paragraphs 3-5</code>, <code>Table 1, Rows 2-4</code>). Word tables are indexed.</td>
+                      <td><code>.docx</code>, <code>.doc</code></td>
+                      <td>Heading + paragraph or table position (<code>.docx</code>) or document sections &amp; tables (<code>.doc</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Microsoft PowerPoint</strong></td>
+                      <td><code>.pptx</code>, <code>.ppt</code></td>
+                      <td>Slide number, slide title, tables, and speaker notes (e.g., <code>Slide 3 — "Q2 Roadmap"</code>).</td>
                     </tr>
                     <tr>
                       <td><strong>Microsoft Excel</strong></td>
-                      <td><code>.xlsx</code></td>
+                      <td><code>.xlsx</code>, <code>.xls</code></td>
                       <td>Sheet name, row range, and column headers (e.g., <code>Sheet "Q2 Forecast", Rows 2-6 (Columns: ...)</code>).</td>
                     </tr>
                     <tr>
-                      <td><strong>CSV</strong></td>
-                      <td><code>.csv</code></td>
-                      <td>Line range and column headers; automatically detects common delimiters (<code>,</code>, <code>;</code>, tab, <code>|</code>).</td>
+                      <td><strong>OpenDocument</strong></td>
+                      <td><code>.odt</code>, <code>.ods</code>, <code>.odp</code></td>
+                      <td>Headings/paragraphs/tables (<code>.odt</code>), sheet/row ranges/headers (<code>.ods</code>), slide numbers/titles/notes (<code>.odp</code>).</td>
                     </tr>
                     <tr>
-                      <td><strong>Plain Text</strong></td>
-                      <td><code>.txt</code></td>
-                      <td>Line range (e.g., <code>Lines 1-14</code>), with automatic UTF-8 / Windows-1252 / Latin-1 decoding.</td>
+                      <td><strong>CSV &amp; TSV</strong></td>
+                      <td><code>.csv</code>, <code>.tsv</code></td>
+                      <td>Line range and column headers; auto-detects delimiters (<code>,</code>, <code>;</code>, tab, <code>|</code>).</td>
                     </tr>
                     <tr>
-                      <td><strong>Markdown</strong></td>
-                      <td><code>.md</code>, <code>.markdown</code></td>
-                      <td>Section heading and line range (e.g., <code>Section "Schedule Update" — Lines 8-12</code>).</td>
+                      <td><strong>Web &amp; Markup</strong></td>
+                      <td><code>.html</code>, <code>.htm</code>, <code>.xml</code></td>
+                      <td>Page title / HTML headings or XML element sections (scripts and styles stripped).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Rich Text</strong></td>
+                      <td><code>.rtf</code></td>
+                      <td>Document section / part numbers.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Saved Emails</strong></td>
+                      <td><code>.eml</code></td>
+                      <td>Email subject, sender, recipients, date, and body parts.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Plain Text, Markdown &amp; Config</strong></td>
+                      <td><code>.txt</code>, <code>.md</code>, <code>.markdown</code>, <code>.log</code>, <code>.text</code>, <code>.json</code>, <code>.yaml</code>, <code>.yml</code>, <code>.ini</code>, <code>.cfg</code>, <code>.rst</code></td>
+                      <td>Line range (and Markdown section heading when present), with automatic UTF-8 / Windows-1252 / Latin-1 decoding.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -262,9 +304,9 @@
 
             <h3>Inspecting file statuses</h3>
             <p>
-              The sidebar displays four live count pills and a <strong>View file statuses</strong>
-              button. Opening the modal lets you filter every file in the workspace by filename,
-              status, or detail message:
+              The sidebar shows four live status counts alongside a <strong>Files (N)</strong>
+              button. Click <strong>Files</strong> to open the searchable File Statuses modal and
+              filter every file by filename, status, or detail message:
             </p>
 
             <div class="status-grid">
@@ -300,8 +342,8 @@
             <h2>Search mode (works offline without Ollama)</h2>
             <p>
               Switch the top-right toggle to <strong>Search</strong> whenever you want instant,
-              ranked source excerpts without running a language model. Search mode requires zero
-              AI setup and works 100% offline immediately after install.
+              ranked source excerpts without running a language model. Search mode requires zero AI
+              setup and works 100% offline immediately after install.
             </p>
 
             <h3>Tips for accurate Search queries</h3>
@@ -349,13 +391,27 @@
               topic spans many files in a large folder.
             </p>
 
-            <h3>Keyword Search vs. Hybrid Search</h3>
+            <h3>How ranking scales with workspace size</h3>
             <p>
-              Check the badge inside the <strong>Local AI (Ollama)</strong> sidebar card:
+              FileFetch automatically picks the best local ranking strategy based on whether
+              <code>nomic-embed-text</code> is installed and how large your workspace is:
             </p>
             <ul class="clean-list">
-              <li><strong>Search: FTS5 Keyword</strong> &mdash; Pure local SQLite FTS5 search. Needs no Ollama runtime and responds instantaneously.</li>
-              <li><strong>Hybrid Search: nomic-embed-text</strong> &mdash; Combines SQLite FTS5 exact matching with local semantic embeddings so natural-language queries find relevant passages even when synonyms or different phrasing are used. Falls back automatically to FTS5 if Ollama is stopped.</li>
+              <li>
+                <strong>SQLite FTS5 Keyword Search:</strong> Active immediately without Ollama.
+                Instant exact-token, phrase, identifier, and filename search at any folder size.
+              </li>
+              <li>
+                <strong>Hybrid FTS5 + Embeddings (up to 5,000 passages):</strong> Combines exact
+                FTS5 ranking with stored local vector embeddings so conceptual queries match even
+                when wording differs.
+              </li>
+              <li>
+                <strong>FTS5 + Two-Stage Semantic Reranking (over 5,000 passages):</strong> For
+                large multi-GB workspaces, FileFetch avoids slow upfront full-corpus embedding and
+                automatically uses FTS5 candidate retrieval followed by on-the-fly semantic reranking
+                of top candidates via Ollama. Falls back cleanly to FTS5 if Ollama is offline.
+              </li>
             </ul>
           </section>
 
@@ -385,7 +441,7 @@
               <li>
                 <strong>Open original:</strong> Click <strong>Open original</strong> on any source
                 card to open the document directly in its default Windows application (Word, Excel,
-                PDF viewer, or text editor).
+                PowerPoint, PDF viewer, email client, or text editor).
               </li>
             </ul>
 
@@ -436,9 +492,35 @@
             <div class="docs-section-num">Section 6</div>
             <h2>Local AI &amp; Model Manager (Ollama)</h2>
             <p>
-              Click <strong>Setup &amp; Models</strong> in the bottom-left sidebar card anytime to
-              install Ollama, start the local service, or download and switch local models.
+              Click <strong>Setup &amp; Models</strong> in the sidebar&rsquo;s
+              <strong>Local AI (Ollama)</strong> card anytime to install Ollama with a live
+              progress bar, start the local service, choose where Ollama and its models are stored,
+              or download and switch models.
             </p>
+
+            <h3>Choosing custom folders for Ollama &amp; models</h3>
+            <p>
+              Inside <strong>Setup &amp; Models</strong>, the
+              <strong>Storage Locations for Ollama &amp; Models</strong> panel lets you keep
+              multi-GB AI files off a small <code>C:</code> drive before downloading:
+            </p>
+            <ul class="clean-list">
+              <li>
+                <strong>Ollama install folder (~3&ndash;4 GB):</strong> Set a custom folder before
+                clicking <strong>Install Ollama</strong> (for example,
+                <code>D:\FileFetchData\ollama</code>).
+              </li>
+              <li>
+                <strong>Local AI models folder (<code>OLLAMA_MODELS</code>, ~2.5+ GB):</strong> Pick
+                any fixed drive folder and click <strong>Save</strong> &mdash; FileFetch persists
+                the setting and restarts Ollama with the new models path.
+              </li>
+              <li>
+                <strong>Quick pick drive buttons:</strong> On multi-drive PCs, one-click drive
+                buttons show available free space on each drive (e.g., <code>D: (180 GB free)</code>)
+                and pre-fill clean folder paths.
+              </li>
+            </ul>
 
             <h3>Recommended models built into Setup &amp; Models</h3>
             <ul class="clean-list">
@@ -448,8 +530,8 @@
               </li>
               <li>
                 <strong><code>nomic-embed-text</code> (~274 MB):</strong> Lightweight local
-                embedding model that upgrades keyword search to <strong>Hybrid Semantic Search</strong>
-                (4 GB+ RAM, ~0.5 GB free).
+                embedding model that enables <strong>Hybrid Semantic Search</strong> and two-stage
+                reranking (4 GB+ RAM, ~0.5 GB free).
               </li>
               <li>
                 <strong><code>gemma4:e2b</code> (Gemma 4 E2B 5.1B, ~7.2 GB):</strong> Larger chat
@@ -458,9 +540,6 @@
             </ul>
 
             <h3>Using any other Ollama model</h3>
-            <p>
-              You are not limited to the three recommended models:
-            </p>
             <ul class="clean-list">
               <li>
                 In <strong>Setup &amp; Models</strong>, enter any valid Ollama model tag (such as
@@ -468,7 +547,7 @@
                 and click <strong>Download</strong>.
               </li>
               <li>
-                In the sidebar&rsquo;s <strong>Local AI (Ollama)</strong> card, pick any installed
+                In the sidebar&rsquo;s <strong>Local AI (Ollama)</strong> card, select any installed
                 model from the <em>Installed model</em> dropdown, or type a model name into
                 <em>Or enter model name</em> to override it for your next question.
               </li>
@@ -479,10 +558,24 @@
             </ul>
           </section>
 
-          <!-- 7. Privacy & Data Storage -->
+          <!-- 7. Storage & Privacy -->
           <section class="docs-section" id="privacy-storage">
             <div class="docs-section-num">Section 7</div>
-            <h2>Privacy &amp; data storage</h2>
+            <h2>Storage management &amp; privacy</h2>
+
+            <h3>Moving your search index to another drive</h3>
+            <p>
+              The <strong>Index Storage</strong> card at the bottom of the sidebar displays your
+              current <code>index.db</code> folder, index size (MB/GB), and remaining free space on
+              that drive, along with an automatic warning if free space runs low.
+            </p>
+            <ol class="docs-steps">
+              <li>Click <strong>Change</strong> on the <strong>Index Storage</strong> card to open the <em>Index Storage Location</em> modal.</li>
+              <li>Click a <strong>Quick-select drive</strong> button (e.g., <code>D:</code>) or click <strong>Browse&hellip;</strong> to choose a destination folder on a fixed internal drive.</li>
+              <li>Keep <strong>Move existing workspaces to the new folder and free space on the old drive</strong> checked if you want FileFetch to relocate your existing <code>index.db</code> automatically, then click <strong>Save &amp; Move Index</strong>.</li>
+            </ol>
+
+            <h3>Local-first privacy guarantees</h3>
             <ul class="clean-list">
               <li>
                 <strong>Localhost-only architecture:</strong> FileFetch&rsquo;s local API binds
@@ -495,14 +588,11 @@
                 writes index files into your document folders.
               </li>
               <li>
-                <strong>Where the index is stored:</strong> All workspace metadata, extracted
-                passages, FTS5 indexes, and local embeddings live in a single SQLite file at
-                <code>%LOCALAPPDATA%\FileFetch\index.db</code>.
-              </li>
-              <li>
-                <strong>Custom data location (advanced):</strong> Set the
-                <code>FILEFETCH_DATA_DIR</code> environment variable if you want FileFetch to store
-                <code>index.db</code> in a custom folder outside your source documents.
+                <strong>Default storage &amp; environment overrides:</strong> By default, the index
+                is stored at <code>%LOCALAPPDATA%\FileFetch\index.db</code> and your custom storage
+                pointers are saved in <code>%LOCALAPPDATA%\FileFetch\settings.json</code>. Advanced
+                users can also override the index folder with the <code>FILEFETCH_DATA_DIR</code>
+                environment variable.
               </li>
             </ul>
           </section>
@@ -536,9 +626,27 @@
                 <div class="faq-answer">
                   <p>
                     Click <strong>Start Ollama</strong> in the sidebar (if Ollama is installed) or
-                    open <strong>Setup &amp; Models</strong> to install it, then click
-                    <strong>Check</strong>. Remember that <strong>Search</strong> mode works fully
-                    offline without Ollama running.
+                    open <strong>Setup &amp; Models</strong> to install it with a live progress bar,
+                    then click <strong>Check</strong>. Remember that <strong>Search</strong> mode
+                    works fully offline without Ollama running.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Running low on C: drive space with large folders or AI models</span>
+                  <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+                <div class="faq-answer">
+                  <p>
+                    Click <strong>Change</strong> in the sidebar&rsquo;s
+                    <strong>Index Storage</strong> card to move <code>index.db</code> to another
+                    drive (such as <code>D:\FileFetchData</code>) and free space on <code>C:</code>.
+                    You can also open <strong>Setup &amp; Models</strong> to point
+                    <code>OLLAMA_MODELS</code> (and new Ollama installs) to a larger drive.
                   </p>
                 </div>
               </details>
@@ -552,11 +660,12 @@
                 </summary>
                 <div class="faq-answer">
                   <p>
-                    Open <strong>View file statuses</strong> in the sidebar and filter by the
-                    filename. Check whether it is marked <strong>Needs OCR</strong> (image-only
-                    scan), <strong>Failed</strong> (password-protected or corrupted), or
+                    Click <strong>Files</strong> in the sidebar and filter by the filename. Check
+                    whether it is marked <strong>Needs OCR</strong> (image-only scan),
+                    <strong>Failed</strong> (password-protected or corrupted), or
                     <strong>Skipped</strong> (unsupported extension or empty file). If you recently
-                    added or edited the file, click <strong>Refresh</strong>.
+                    added or edited the file, click <strong>Refresh</strong> (or
+                    <strong>Full Re-index</strong> to rebuild the entire workspace).
                   </p>
                 </div>
               </details>
@@ -599,7 +708,7 @@
           <section class="docs-bottom-cta">
             <div>
               <h3>Ready to try FileFetch on Windows?</h3>
-              <p>Download the latest installer or check the hardware requirements for your PC.</p>
+              <p>Download the latest v1.3.0 installer or check the hardware requirements for your PC.</p>
             </div>
             <div class="docs-bottom-actions">
               <a
